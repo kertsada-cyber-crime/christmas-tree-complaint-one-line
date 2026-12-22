@@ -22,6 +22,10 @@ def main(argv):
     directory = os.path.dirname(output)
     if directory:
         os.makedirs(directory, exist_ok=True)
+    if len(LINE) != 128:
+        raise SystemExit(
+            "entry length is %d characters, expected 128" % len(LINE)
+        )
     with open(output, "w", encoding="utf-8", newline="") as handle:
         handle.write(LINE)
     return 0
